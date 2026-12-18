@@ -14,13 +14,18 @@ A barebones, easy-to-read CLI AI agent built with raw Python and the official **
 | `requirements.txt` | Python dependencies |
 | `.env.example` | Template for your API key(s) |
 
-## Setup in WSL (Linux)
+## Requirements
 
-1. Copy the folder into your WSL home directory (recommended for fast Linux filesystem I/O):
+- Linux with Python 3.9+ (`python3` and `python3-venv`)
+- An Anthropic API key (`ANTHROPIC_API_KEY`) and/or a Google Gemini API key (`GEMINI_API_KEY`)
+
+## Setup
+
+1. Clone the repository and enter the directory:
 
    ```bash
-   cp -r /mnt/c/Users/mike_/.gemini/antigravity/scratch/weather-agent ~/weather-agent
-   cd ~/weather-agent
+   git clone https://github.com/mrenshaw-oa/weather-agent.git
+   cd weather-agent
    ```
 
 2. Create a virtual environment and install dependencies:
@@ -31,22 +36,23 @@ A barebones, easy-to-read CLI AI agent built with raw Python and the official **
    pip install -r requirements.txt
    ```
 
-3. Add your API key:
+3. Create your `.env` file and add your API key(s):
 
    ```bash
    cp .env.example .env
-   nano .env
    ```
+
+   Edit `.env` and set `ANTHROPIC_API_KEY` (and/or `GEMINI_API_KEY`).
 
 ## Usage
 
-**One-shot question (uses the model in `config.yaml`, Claude by default):**
+**One-shot question** (uses the model configured in `config.yaml`, Claude by default):
 
 ```bash
 python3 agent.py "What is the weather in London right now?"
 ```
 
-**Switch to Gemini** — either change `model:` in `config.yaml` to `gemini-4-hydrogen` (or `gemini-3.5-flash`) or override it on the command line:
+**Switch to Gemini** — either change `model:` in `config.yaml` (e.g. `gemini-4-hydrogen` or `gemini-3.5-flash`) or override it on the command line:
 
 ```bash
 python3 agent.py --model gemini-4-hydrogen "What is the weather in London right now?"
