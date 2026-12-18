@@ -1,0 +1,18 @@
+# Model to use. The provider is detected automatically from the prefix:
+#   - "claude-..." -> Anthropic API  (requires ANTHROPIC_API_KEY in .env)
+#   - "gemini-..." -> Google GenAI   (requires GEMINI_API_KEY in .env)
+#
+# Examples:
+#   Claude: claude-sonnet-5-5, claude-haiku-5-5
+#   Gemini: gemini-4-hydrogen, gemini-3.5-flash
+model: claude-sonnet-5-5
+
+# Generation settings
+max_tokens: 1024
+
+# Safety cap on how many tool-calling turns the agent can take for one question.
+# Prevents infinite loops if a model keeps calling tools repeatedly.
+max_steps: 10
+
+# Print every tool call and its return value in the terminal (great for learning!)
+show_tool_calls: true
